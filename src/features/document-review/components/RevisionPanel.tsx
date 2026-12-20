@@ -1,5 +1,5 @@
 import { useState, type RefObject } from 'react'
-import { Avatar, Button, Input, Tag, type InputRef } from 'antd'
+import { Avatar, Button, Card, Input, Tag, type InputRef } from 'antd'
 import type { Revision } from '@/types/document-review'
 import { Icon } from './Icon'
 
@@ -27,12 +27,12 @@ function RevisionCard({
         : 'edit'
 
   return (
-    <article
+    <Card
       className={`revision-card${active ? ' selected' : ''}`}
       onClick={() => onPinpoint(revision.anchor)}
     >
       <div className="revision-card-top">
-        <Avatar size={30} style={{ backgroundColor: revision.color, color: '#475569' }}>
+        <Avatar size={34} style={{ backgroundColor: revision.color, color: '#475569' }}>
           {revision.initials}
         </Avatar>
         <div className="revision-author">
@@ -46,17 +46,17 @@ function RevisionCard({
       <Tag className={`revision-tag tag-${tagClass}`}>{revision.type}</Tag>
       <h3>{revision.title}</h3>
       <p>{revision.detail}</p>
-      <button
+      <Button
+        type="link"
         className="pinpoint-link"
-        type="button"
         onClick={(event) => {
           event.stopPropagation()
           onPinpoint(revision.anchor)
         }}
       >
         <Icon name="comment" size={13} />定位到正文 <Icon name="arrow" size={12} />
-      </button>
-    </article>
+      </Button>
+    </Card>
   )
 }
 
