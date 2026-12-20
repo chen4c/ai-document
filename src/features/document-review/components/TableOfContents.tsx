@@ -1,4 +1,4 @@
-import { Button, Tree, type TreeProps } from 'antd'
+import { Button, Tooltip, Tree, type TreeProps } from 'antd'
 import type { DataNode } from 'antd/es/tree'
 import { sections } from '../mock/document-data'
 import { Icon } from './Icon'
@@ -48,15 +48,17 @@ export function TableOfContents({
       <div className="panel-heading">
         <div><span className="panel-eyebrow">DOCUMENT</span><h2>文档目录</h2></div>
         <div className="panel-heading-actions">
-          <Button
-            type="text"
-            className="panel-collapse"
-            aria-label={collapsed ? '展开文档目录' : '折叠文档目录'}
-            aria-expanded={!collapsed}
-            aria-controls="toc-content"
-            icon={<Icon name="chevron" />}
-            onClick={onToggleCollapse}
-          />
+          <Tooltip title={collapsed ? '展开' : '收起'} placement="right">
+            <Button
+              type="text"
+              className="panel-collapse"
+              aria-label={collapsed ? '展开文档目录' : '收起文档目录'}
+              aria-expanded={!collapsed}
+              aria-controls="toc-content"
+              icon={<Icon name="menu" />}
+              onClick={onToggleCollapse}
+            />
+          </Tooltip>
           <Button type="text" className="panel-more" aria-label="目录选项" icon={<Icon name="more" />} />
         </div>
       </div>

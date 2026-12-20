@@ -17,6 +17,7 @@ export type IconName =
   | 'italic'
   | 'link'
   | 'list'
+  | 'menu'
   | 'more'
   | 'ordered-list'
   | 'quote'
@@ -49,6 +50,7 @@ export function Icon({ name, size = 16 }: { name: IconName; size?: number }) {
     italic: 'M19 4h-9m4 16H5m10-16L9 20',
     link: 'M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7m2.7 6.4a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7',
     list: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
+    menu: 'M4 6h16M4 12h16M4 18h16',
     more: 'M5 12h.01M12 12h.01M19 12h.01',
     'ordered-list': 'M10 6h10M10 12h10M10 18h10M4 6h1v3m-1 0h2m-2 4h2l-2 3h2m-2 4h2',
     quote: 'M3 21c3 0 7-2 7-8V5H3v8h4c0 3-1 5-4 8m11 0c3 0 7-2 7-8V5h-7v8h4c0 3-1 5-4 8',

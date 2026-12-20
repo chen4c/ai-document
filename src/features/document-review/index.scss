@@ -255,18 +255,6 @@
 
 .panel-collapse {
   color: #8995a4;
-
-  .ant-btn-icon {
-    transition: transform .18s ease;
-  }
-}
-
-.toc-panel:not(.is-collapsed) .panel-collapse .ant-btn-icon {
-  transform: rotate(180deg);
-}
-
-.revision-panel.is-collapsed .panel-collapse .ant-btn-icon {
-  transform: rotate(180deg);
 }
 
 .toc-content,

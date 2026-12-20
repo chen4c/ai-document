@@ -1,5 +1,5 @@
 import { useState, type RefObject } from 'react'
-import { Avatar, Button, Card, Input, Tag, type InputRef } from 'antd'
+import { Avatar, Button, Card, Input, Tag, Tooltip, type InputRef } from 'antd'
 import type { Revision } from '@/types/document-review'
 import { Icon } from './Icon'
 
@@ -85,15 +85,17 @@ export function RevisionPanel({
           <h2>修订记录 <span className="revision-count">{revisions.length}</span></h2>
         </div>
         <div className="panel-heading-actions">
-          <Button
-            type="text"
-            className="panel-collapse"
-            aria-label={collapsed ? '展开修订记录' : '折叠修订记录'}
-            aria-expanded={!collapsed}
-            aria-controls="revision-content"
-            icon={<Icon name="chevron" />}
-            onClick={onToggleCollapse}
-          />
+          <Tooltip title={collapsed ? '展开' : '收起'} placement="left">
+            <Button
+              type="text"
+              className="panel-collapse"
+              aria-label={collapsed ? '展开修订记录' : '收起修订记录'}
+              aria-expanded={!collapsed}
+              aria-controls="revision-content"
+              icon={<Icon name="menu" />}
+              onClick={onToggleCollapse}
+            />
+          </Tooltip>
           <Button type="text" className="panel-more" aria-label="修订选项" icon={<Icon name="more" />} />
         </div>
       </div>
