@@ -352,14 +352,30 @@
 }
 
 .editor-toolbar {
-  height: 47px;
-  flex: 0 0 47px;
-  padding: 0 22px;
+  min-height: 47px;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 5px 14px;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   background: #fff;
   border-bottom: 1px solid var(--review-line);
+}
+
+.toolbar-tools {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+
+  > .ant-btn,
+  .ant-tooltip,
+  .ant-popover {
+    flex: 0 0 auto;
+  }
 
   .ant-btn {
     width: 29px;
@@ -373,17 +389,73 @@
     color: #216fbe;
     background: #edf5fd;
   }
+
+  .ant-btn:disabled {
+    color: #bdc5cf;
+  }
+
+  .toolbar-select {
+    flex: 0 0 auto;
+    font-size: 11px;
+  }
+
+  .style-select {
+    width: 91px;
+  }
+
+  .toolbar-select .ant-select-selector {
+    height: 29px !important;
+    padding: 0 8px !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .toolbar-select:hover .ant-select-selector {
+    border-color: #e6eaf0 !important;
+  }
+}
+
+.toolbar-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  .ant-btn {
+    width: 29px;
+    height: 29px;
+    padding: 0;
+    color: #718094;
+  }
+
+  .ant-btn:hover {
+    color: #216fbe;
+    background: #edf5fd;
+  }
 }
 
 .toolbar-divider {
+  flex: 0 0 1px;
   width: 1px;
   height: 18px;
   margin: 0 5px;
   background: #e6eaf0;
 }
 
+.link-popover {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  > div {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+}
+
 .editor-mode {
-  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -402,13 +474,13 @@
   min-height: 0;
   flex: 1;
   overflow: auto;
-  padding: 23px 26px 26px;
+  padding: 18px 16px 22px;
   scroll-behavior: smooth;
 }
 
 .paper {
   position: relative;
-  width: min(100%, 735px);
+  width: min(100%, 920px);
   min-height: 900px;
   margin: 0 auto;
   padding: 41px 63px 54px;
@@ -917,11 +989,29 @@
   }
 
   .editor-toolbar {
-    padding-inline: 10px;
+    height: 47px;
+    min-height: 47px;
+    flex-basis: 47px;
+    padding-inline: 8px;
+    gap: 4px;
+  }
+
+  .toolbar-tools {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .editor-mode {
+    display: none;
   }
 
   .document-scroll {
-    padding: 12px;
+    padding: 10px;
   }
 
   .paper {

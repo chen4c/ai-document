@@ -1,5 +1,8 @@
 import { Extension, type Editor } from '@tiptap/core'
 import { Highlight } from '@tiptap/extension-highlight'
+import { Subscript } from '@tiptap/extension-subscript'
+import { Superscript } from '@tiptap/extension-superscript'
+import { TextAlign } from '@tiptap/extension-text-align'
 import { Plugin, PluginKey } from '@tiptap/pm/state'
 import { Decoration, DecorationSet } from '@tiptap/pm/view'
 import { useEditor } from '@tiptap/react'
@@ -61,7 +64,14 @@ export function setDocumentAnchor(editor: Editor, anchor: string) {
 export function useDocumentEditor() {
   return useEditor({
     immediatelyRender: false,
-    extensions: [StarterKit, Highlight.configure({ multicolor: true }), anchorExtension],
+    extensions: [
+      StarterKit.configure({ link: { openOnClick: false } }),
+      Highlight.configure({ multicolor: true }),
+      TextAlign.configure({ types: ['heading', 'paragraph'] }),
+      Subscript,
+      Superscript,
+      anchorExtension,
+    ],
     content: initialContent,
     editorProps: {
       attributes: {
