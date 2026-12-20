@@ -52,6 +52,7 @@ The configured `@` alias resolves to `src/`. It is defined in `vite.config.ts` a
 
 ## Feature organization and naming
 
+- Prefer building custom UI components on top of existing Ant Design (`antd`) components when a suitable component exists; use `antd` components over hand-built equivalents where practical.
 - Place new feature code under `src/features/<feature-name>/`, using kebab-case for the directory name.
 - Keep all directory names in kebab-case.
 - Export the feature entry point from `index.tsx`; place feature-specific components in a sibling `components/` directory.
