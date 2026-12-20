@@ -1,6 +1,6 @@
 import { Button, Tree, type TreeProps } from 'antd'
 import type { DataNode } from 'antd/es/tree'
-import { sections } from '../document-data'
+import { sections } from '../mock/document-data'
 import { Icon } from './Icon'
 
 const treeData: DataNode[] = []

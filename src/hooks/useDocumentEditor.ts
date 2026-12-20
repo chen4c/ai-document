@@ -7,7 +7,7 @@ import { Plugin, PluginKey } from '@tiptap/pm/state'
 import { Decoration, DecorationSet } from '@tiptap/pm/view'
 import { useEditor } from '@tiptap/react'
 import { StarterKit } from '@tiptap/starter-kit'
-import { initialContent } from '@/features/document-review/document-data'
+import { initialContent } from '@/features/document-review/mock/document-data'
 
 const anchorPluginKey = new PluginKey<string>('documentAnchor')
 

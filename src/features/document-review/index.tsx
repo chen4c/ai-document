@@ -5,7 +5,7 @@ import { AppHeader } from './components/AppHeader'
 import { DocumentEditor } from './components/DocumentEditor'
 import { RevisionPanel } from './components/RevisionPanel'
 import { TableOfContents } from './components/TableOfContents'
-import { revisions } from './document-data'
+import { revisions } from './mock/document-data'
 import { setDocumentAnchor, useDocumentEditor } from '@/hooks/useDocumentEditor'
 
 export function DocumentReview() {
