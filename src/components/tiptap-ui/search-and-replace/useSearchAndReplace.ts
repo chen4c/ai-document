@@ -10,7 +10,7 @@ import { useTiptapEditor } from "@/hooks/useTiptapEditor"
 import { SearchIcon } from "@/components/tiptap-icons/SearchIcon"
 
 // --- Lib ---
-import { isExtensionAvailable } from "@/lib/tiptap-utils"
+import { isExtensionAvailable } from "@/utils/tiptap-utils"
 
 export const SEARCH_AND_REPLACE_SHORTCUT_KEY = "mod+f"
 export const NEXT_RESULT_SHORTCUT_KEY = "mod+shift+f"

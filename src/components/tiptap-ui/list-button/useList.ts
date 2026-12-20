@@ -18,7 +18,7 @@ import {
   isNodeTypeSelected,
   isValidPosition,
   selectionWithinConvertibleTypes,
-} from "@/lib/tiptap-utils"
+} from "@/utils/tiptap-utils"
 
 export type ListType = "bulletList" | "orderedList" | "taskList"
 

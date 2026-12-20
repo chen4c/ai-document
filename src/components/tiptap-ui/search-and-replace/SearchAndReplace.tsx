@@ -15,7 +15,7 @@ import { SearchIcon } from "@/components/tiptap-icons/SearchIcon"
 import { WholeWordIcon } from "@/components/tiptap-icons/WholeWordIcon"
 
 // --- Lib ---
-import { cn } from "@/lib/tiptap-utils"
+import { cn } from "@/utils/tiptap-utils"
 
 // --- Tiptap UI ---
 import type { UseSearchAndReplaceConfig } from "@/components/tiptap-ui/search-and-replace"

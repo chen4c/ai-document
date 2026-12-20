@@ -4,7 +4,7 @@ import { forwardRef, useCallback } from "react"
 import { useTiptapEditor } from "@/hooks/useTiptapEditor"
 
 // --- Lib ---
-import { parseShortcutKeys } from "@/lib/tiptap-utils"
+import { parseShortcutKeys } from "@/utils/tiptap-utils"
 
 // --- Tiptap UI ---
 import type { UseCodeBlockConfig } from "@/components/tiptap-ui/code-block-button"

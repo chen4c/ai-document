@@ -6,7 +6,7 @@ import { DocumentEditor } from './components/DocumentEditor'
 import { RevisionPanel } from './components/RevisionPanel'
 import { TableOfContents } from './components/TableOfContents'
 import { revisions } from './document-data'
-import { setDocumentAnchor, useDocumentEditor } from './useDocumentEditor'
+import { setDocumentAnchor, useDocumentEditor } from '@/hooks/useDocumentEditor'
 
 export function DocumentReview() {
   const [activeAnchor, setActiveAnchor] = useState('notice')

@@ -12,7 +12,7 @@ import {
   isMarkInSchema,
   isNodeTypeSelected,
   isExtensionAvailable,
-} from "@/lib/tiptap-utils"
+} from "@/utils/tiptap-utils"
 
 // --- Tiptap Extensions ---
 import { getNodeBackgroundAttributeName } from "@/components/tiptap-extension/node-background-extension"

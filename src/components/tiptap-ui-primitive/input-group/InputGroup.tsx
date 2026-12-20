@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { cn } from "@/lib/tiptap-utils"
+import { cn } from "@/utils/tiptap-utils"
 
 import { Button } from "@/components/tiptap-ui-primitive/button"
 import { Input } from "@/components/tiptap-ui-primitive/input"

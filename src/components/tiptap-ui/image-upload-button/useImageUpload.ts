@@ -10,7 +10,7 @@ import { useIsBreakpoint } from "@/hooks/useIsBreakpoint"
 import {
   isEditorShortcutEvent,
   isExtensionAvailable,
-} from "@/lib/tiptap-utils"
+} from "@/utils/tiptap-utils"
 
 // --- Icons ---
 import { ImagePlusIcon } from "@/components/tiptap-icons/ImagePlusIcon"

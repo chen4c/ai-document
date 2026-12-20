@@ -1,5 +1,5 @@
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu"
-import { cn } from "@/lib/tiptap-utils"
+import { cn } from "@/utils/tiptap-utils"
 import { CheckIcon } from "@/components/tiptap-icons/CheckIcon"
 
 import "@/components/tiptap-ui-primitive/dropdown-menu/dropdown-menu.scss"

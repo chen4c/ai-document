@@ -1,5 +1,5 @@
 import { forwardRef } from "react"
-import { cn } from "@/lib/tiptap-utils"
+import { cn } from "@/utils/tiptap-utils"
 import "@/components/tiptap-ui-primitive/card/card.scss"
 
 const Card = forwardRef<HTMLDivElement, React.ComponentProps<"div">>(

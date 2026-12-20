@@ -1,6 +1,6 @@
 import { useState, type RefObject } from 'react'
 import { Avatar, Button, Input, Tag, type InputRef } from 'antd'
-import type { Revision } from '../document-data'
+import type { Revision } from '@/types/document-review'
 import { Icon } from './Icon'
 
 interface RevisionPanelProps {

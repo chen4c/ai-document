@@ -1,8 +1,8 @@
 import type { Editor, NodeWithPos } from "@tiptap/core"
 import { Extension } from "@tiptap/core"
 import type { EditorState, Transaction } from "@tiptap/pm/state"
-import { getSelectedNodesOfType } from "@/lib/tiptap-utils"
-import { updateNodesAttr } from "@/lib/tiptap-utils"
+import { getSelectedNodesOfType } from "@/utils/tiptap-utils"
+import { updateNodesAttr } from "@/utils/tiptap-utils"
 
 declare module "@tiptap/core" {
   interface Commands<ReturnType> {

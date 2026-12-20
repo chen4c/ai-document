@@ -9,7 +9,7 @@ import { useTiptapEditor } from "@/hooks/useTiptapEditor"
 import {
   isExtensionAvailable,
   isNodeTypeSelected,
-} from "@/lib/tiptap-utils"
+} from "@/utils/tiptap-utils"
 
 // --- Icons ---
 import { AlignCenterIcon } from "@/components/tiptap-icons/AlignCenterIcon"

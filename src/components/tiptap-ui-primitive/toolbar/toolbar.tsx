@@ -1,7 +1,7 @@
 import { forwardRef, useCallback, useEffect, useRef, useState } from "react"
 import { Separator } from "@/components/tiptap-ui-primitive/separator"
 import "@/components/tiptap-ui-primitive/toolbar/toolbar.scss"
-import { cn } from "@/lib/tiptap-utils"
+import { cn } from "@/utils/tiptap-utils"
 import { useMenuNavigation } from "@/hooks/useMenuNavigation"
 import { useComposedRef } from "@/hooks/useComposedRef"
 

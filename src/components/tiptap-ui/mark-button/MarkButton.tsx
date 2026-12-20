@@ -1,7 +1,7 @@
 import { forwardRef, useCallback } from "react"
 
 // --- Lib ---
-import { parseShortcutKeys } from "@/lib/tiptap-utils"
+import { parseShortcutKeys } from "@/utils/tiptap-utils"
 
 // --- Hooks ---
 import { useTiptapEditor } from "@/hooks/useTiptapEditor"

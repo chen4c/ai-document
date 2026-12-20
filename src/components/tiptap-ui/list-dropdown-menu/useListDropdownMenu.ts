@@ -10,7 +10,7 @@ import { ListOrderedIcon } from "@/components/tiptap-icons/ListOrderedIcon"
 import { ListTodoIcon } from "@/components/tiptap-icons/ListTodoIcon"
 
 // --- Lib ---
-import { isNodeInSchema } from "@/lib/tiptap-utils"
+import { isNodeInSchema } from "@/utils/tiptap-utils"
 
 // --- Tiptap UI ---
 import {

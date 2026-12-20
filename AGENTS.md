@@ -33,23 +33,22 @@ npm run preview
   - `tiptap-ui-primitive/` contains low-level toolbar, button, popover, tooltip, and related UI primitives.
   - `tiptap-node/` contains custom node extensions, React node views, and node-specific SCSS.
   - `tiptap-extension/` contains shared Tiptap extension definitions.
-  - `hooks/` and `lib/` contain editor, browser, selection, shortcut, and upload helpers.
+  - `hooks/` contains custom React hooks, `types/` contains shared domain types, and `utils/` contains reusable utility functions.
+  - `apis/` is the home for API clients and endpoint definitions when backend integration is added.
 
 The configured `@` alias resolves to `src/`. It is defined in `vite.config.ts` and mirrored in `tsconfig.app.json`.
 
 ## Tiptap patterns
 
-- Configure the active `useEditor` instance in `src/features/document-review/useDocumentEditor.ts`; register custom nodes there before the corresponding controls can operate. `SimpleEditor` remains a separate template example.
-- Keep Tiptap behavior in hooks when a control needs reusable state or commands. The common pattern is a feature directory with:
-  - camelCase `use*.ts` files for editor capability and command logic,
-  - PascalCase `*.tsx` files for React components,
-  - `index.tsx` for barrel exports.
+- Configure the active `useEditor` instance in `src/hooks/useDocumentEditor.ts`; register custom nodes there before the corresponding controls can operate. `SimpleEditor` remains a separate template example.
+- Keep reusable Tiptap behavior in custom hooks under `src/hooks/`; use camelCase `use*.ts` filenames for editor capability and command logic.
+- Organize feature UI under `src/features/<feature-name>/`, with PascalCase component files in `components/` and an `index.tsx` entry point.
 - Controls should resolve the active editor through `useTiptapEditor(providedEditor)`. It supports an explicitly provided editor and the current `EditorContext`, and can follow the active page editor stored in Tiptap storage.
-- Guard UI availability against the installed extension set with `isExtensionAvailable` or schema/selection helpers from `@/lib/tiptap-utils`.
+- Guard UI availability against the installed extension set with `isExtensionAvailable` or schema/selection helpers from `@/utils/tiptap-utils`.
 - For custom Tiptap nodes, define an exported `Node.create(...)` extension and, when a React node view is needed, pair it with `ReactNodeViewRenderer` and an implementation component.
 - Preserve Tiptap command type augmentation for custom commands, as in `ImageUploadNodeOptions` and `declare module "@tiptap/react"`.
 - Toolbar controls use `data-active-state="on|off"` and `aria-pressed` for active formatting state. Keep the existing primitive `Button`, `Toolbar`, and popover components instead of introducing parallel primitives.
-- Register keyboard handling and platform shortcut display through the shared helpers in `@/lib/tiptap-utils`; do not duplicate platform/shortcut logic in controls.
+- Register keyboard handling and platform shortcut display through the shared helpers in `@/utils/tiptap-utils`; do not duplicate platform/shortcut logic in controls.
 
 ## Feature organization and naming
 
@@ -59,7 +58,9 @@ The configured `@` alias resolves to `src/`. It is defined in `vite.config.ts` a
 - Use PascalCase for React component filenames and component symbols, for example `FeatureToolbar.tsx`.
 - Use camelCase for custom hook filenames and symbols, retaining the `use` prefix, for example `useDocumentEditor.ts`.
 - Use kebab-case for utility, service, and type-definition filenames, for example `document-data.ts`.
-- Colocate feature-specific hooks, utilities, styles, and tests with their feature unless they are genuinely shared.
+- Place custom hooks in `src/hooks/`, shared/domain type definitions in `src/types/`, utility functions in `src/utils/`, and API clients or endpoint definitions in `src/apis/`.
+- Keep API-specific request/response types next to their API definitions; keep component-only prop types beside their component.
+- Colocate feature-specific data, styles, and tests with their feature unless they are genuinely shared.
 - Keep shared reusable Tiptap UI under `src/components/tiptap-ui/` and shared primitives under `src/components/tiptap-ui-primitive/`; add only feature-specific UI to `src/features/<feature-name>/`.
 
 ## Styling and responsive behavior

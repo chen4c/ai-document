@@ -1,4 +1,4 @@
-import { cn } from "@/lib/tiptap-utils"
+import { cn } from "@/utils/tiptap-utils"
 import "./textarea.scss"
 
 function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {

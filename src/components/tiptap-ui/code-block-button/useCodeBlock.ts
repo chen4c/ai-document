@@ -13,7 +13,7 @@ import {
   isNodeTypeSelected,
   isValidPosition,
   selectionWithinConvertibleTypes,
-} from "@/lib/tiptap-utils"
+} from "@/utils/tiptap-utils"
 
 // --- Icons ---
 import { CodeBlockIcon } from "@/components/tiptap-icons/CodeBlockIcon"
