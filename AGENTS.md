@@ -25,9 +25,9 @@ npm run preview
 ## High-level architecture
 
 - `src/main.tsx` creates the React root and mounts `src/App.tsx` under `StrictMode`.
-- `src/App.tsx` has no application state: it delegates the whole page to `@/components/tiptap-templates/simple/simple-editor`.
-- `SimpleEditor` owns the Tiptap instance, extension configuration, initial JSON content, responsive toolbar state, search/replace state, and theme toggle integration.
-- Tiptap content and configuration are organized under `@/`:
+- `src/App.tsx` renders the document review experience from `src/features/DocumentReview/`.
+- `DocumentReview` owns the active Tiptap instance, document content, toolbar, table of contents, and revision pinpointing. The older `SimpleEditor` remains available as a template under `src/components/tiptap-templates/simple/`.
+- Tiptap content and configuration are organized under `src/`:
   - `tiptap-templates/simple/` composes the editor page and loads initial content from `data/content.json`.
   - `tiptap-ui/` contains feature controls such as marks, lists, headings, links, and search/replace.
   - `tiptap-ui-primitive/` contains low-level toolbar, button, popover, tooltip, and related UI primitives.
@@ -35,7 +35,7 @@ npm run preview
   - `tiptap-extension/` contains shared Tiptap extension definitions.
   - `hooks/` and `lib/` contain editor, browser, selection, shortcut, and upload helpers.
 
-The configured `@` alias resolves to the repository's top-level `@/` directory, not `src/`. It is defined in `vite.config.ts` and mirrored in `tsconfig.app.json`.
+The configured `@` alias resolves to `src/`. It is defined in `vite.config.ts` and mirrored in `tsconfig.app.json`.
 
 ## Tiptap patterns
 
@@ -53,11 +53,11 @@ The configured `@` alias resolves to the repository's top-level `@/` directory, 
 
 ## Feature organization and naming
 
-- Place new feature code under `features/<FeatureName>/`, with the feature name as the folder name.
+- Place new feature code under `src/features/<FeatureName>/`, with the feature name as the folder name.
 - Use CamelCase for React component names and exported component symbols, for example `SimpleEditor` or `FeatureToolbar`.
 - Use matching CamelCase filenames for new React components, for example `FeatureToolbar.tsx`.
 - Colocate feature-specific hooks, utilities, styles, and tests with their feature unless they are genuinely shared.
-- Keep shared reusable Tiptap UI under `@/components/tiptap-ui/` and shared primitives under `@/components/tiptap-ui-primitive/`; add only feature-specific UI to `features/<FeatureName>/`.
+- Keep shared reusable Tiptap UI under `src/components/tiptap-ui/` and shared primitives under `src/components/tiptap-ui-primitive/`; add only feature-specific UI to `src/features/<FeatureName>/`.
 
 ## Styling and responsive behavior
 

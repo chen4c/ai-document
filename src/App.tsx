@@ -1,5 +1,5 @@
-import { SimpleEditor } from '@/components/tiptap-templates/simple/simple-editor'
+import { DocumentReview } from '@/features/DocumentReview/DocumentReview'
 
 export default function App() {
-  return <SimpleEditor />
+  return <DocumentReview />
 }
