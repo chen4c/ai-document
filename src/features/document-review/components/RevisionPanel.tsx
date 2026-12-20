@@ -5,7 +5,9 @@ import { Icon } from './Icon'
 
 interface RevisionPanelProps {
   activeAnchor: string
+  collapsed: boolean
   onPinpoint: (anchor: string) => void
+  onToggleCollapse: () => void
   revisions: Revision[]
   searchRef: RefObject<InputRef | null>
 }
@@ -62,7 +64,9 @@ function RevisionCard({
 
 export function RevisionPanel({
   activeAnchor,
+  collapsed,
   onPinpoint,
+  onToggleCollapse,
   revisions,
   searchRef,
 }: RevisionPanelProps) {
@@ -74,64 +78,77 @@ export function RevisionPanel({
   const yesterdayRevisions = visibleRevisions.filter((revision) => revision.time.startsWith('昨天'))
 
   return (
-    <aside className="revision-panel">
+    <aside className={`revision-panel${collapsed ? ' is-collapsed' : ''}`}>
       <div className="revision-heading">
         <div>
           <span className="panel-eyebrow">REVIEW ACTIVITY</span>
           <h2>修订记录 <span className="revision-count">{revisions.length}</span></h2>
         </div>
-        <Button type="text" className="panel-more" aria-label="修订选项" icon={<Icon name="more" />} />
-      </div>
-      <div className="revision-summary">
-        <div className="summary-avatars">
-          <Avatar size={25} className="avatar-blue">王</Avatar>
-          <Avatar size={25} className="avatar-purple">李</Avatar>
-          <Avatar size={25} className="avatar-peach">陈</Avatar>
-          <span>+2</span>
-        </div>
-        <span><strong>5 位</strong>协作者参与审阅</span>
-      </div>
-      <Input
-        ref={searchRef}
-        className="revision-search"
-        prefix={<Icon name="search" size={15} />}
-        placeholder="搜索修订记录"
-        value={searchText}
-        onChange={(event) => setSearchText(event.target.value)}
-        allowClear
-      />
-      <div className="revision-list">
-        <div className="timeline-label"><span>今天</span><span className="timeline-line" /></div>
-        {todayRevisions.map((revision) => (
-          <RevisionCard
-            key={revision.id}
-            revision={revision}
-            active={activeAnchor === revision.anchor}
-            onPinpoint={onPinpoint}
+        <div className="panel-heading-actions">
+          <Button
+            type="text"
+            className="panel-collapse"
+            aria-label={collapsed ? '展开修订记录' : '折叠修订记录'}
+            aria-expanded={!collapsed}
+            aria-controls="revision-content"
+            icon={<Icon name="chevron" />}
+            onClick={onToggleCollapse}
           />
-        ))}
-        {yesterdayRevisions.length > 0 && (
-          <>
-            <div className="timeline-label yesterday-label">
-              <span>昨天</span><span className="timeline-line" />
-            </div>
-            {yesterdayRevisions.map((revision) => (
-              <RevisionCard
-                key={revision.id}
-                revision={revision}
-                active={activeAnchor === revision.anchor}
-                onPinpoint={onPinpoint}
-              />
-            ))}
-          </>
-        )}
-        {visibleRevisions.length === 0 && (
-          <div className="empty-revisions">没有找到相关修订记录</div>
-        )}
+          <Button type="text" className="panel-more" aria-label="修订选项" icon={<Icon name="more" />} />
+        </div>
       </div>
-      <Button type="default" className="all-revisions-button" onClick={() => setSearchText('')}>
-        查看全部修订记录 <Icon name="arrow" size={14} />
-      </Button>
+      <div id="revision-content" className="revision-content" hidden={collapsed}>
+        <div className="revision-summary">
+          <div className="summary-avatars">
+            <Avatar size={25} className="avatar-blue">王</Avatar>
+            <Avatar size={25} className="avatar-purple">李</Avatar>
+            <Avatar size={25} className="avatar-peach">陈</Avatar>
+            <span>+2</span>
+          </div>
+          <span><strong>5 位</strong>协作者参与审阅</span>
+        </div>
+        <Input
+          ref={searchRef}
+          className="revision-search"
+          prefix={<Icon name="search" size={15} />}
+          placeholder="搜索修订记录"
+          value={searchText}
+          onChange={(event) => setSearchText(event.target.value)}
+          allowClear
+        />
+        <div className="revision-list">
+          <div className="timeline-label"><span>今天</span><span className="timeline-line" /></div>
+          {todayRevisions.map((revision) => (
+            <RevisionCard
+              key={revision.id}
+              revision={revision}
+              active={activeAnchor === revision.anchor}
+              onPinpoint={onPinpoint}
+            />
+          ))}
+          {yesterdayRevisions.length > 0 && (
+            <>
+              <div className="timeline-label yesterday-label">
+                <span>昨天</span><span className="timeline-line" />
+              </div>
+              {yesterdayRevisions.map((revision) => (
+                <RevisionCard
+                  key={revision.id}
+                  revision={revision}
+                  active={activeAnchor === revision.anchor}
+                  onPinpoint={onPinpoint}
+                />
+              ))}
+            </>
+          )}
+          {visibleRevisions.length === 0 && (
+            <div className="empty-revisions">没有找到相关修订记录</div>
+          )}
+        </div>
+        <Button type="default" className="all-revisions-button" onClick={() => setSearchText('')}>
+          查看全部修订记录 <Icon name="arrow" size={14} />
+        </Button>
+      </div>
     </aside>
   )
 }

@@ -204,11 +204,21 @@
 }
 
 .review-layout {
+  --toc-width: 226px;
+  --revision-width: 322px;
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 226px minmax(0, 1fr) 322px;
+  grid-template-columns: var(--toc-width) minmax(0, 1fr) var(--revision-width);
   background: #f5f7fa;
+}
+
+.review-layout.toc-collapsed {
+  --toc-width: 48px;
+}
+
+.review-layout.revision-collapsed {
+  --revision-width: 48px;
 }
 
 .toc-panel,
@@ -221,6 +231,55 @@
 
 .toc-panel {
   border-right: 1px solid var(--review-line);
+}
+
+.toc-panel.is-collapsed .panel-heading,
+.revision-panel.is-collapsed .revision-heading {
+  height: 54px;
+  flex: 0 0 54px;
+  justify-content: center;
+  padding: 8px;
+}
+
+.toc-panel.is-collapsed .panel-heading > div:first-child,
+.revision-panel.is-collapsed .revision-heading > div:first-child,
+.is-collapsed .panel-more {
+  display: none;
+}
+
+.panel-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.panel-collapse {
+  color: #8995a4;
+
+  .ant-btn-icon {
+    transition: transform .18s ease;
+  }
+}
+
+.toc-panel:not(.is-collapsed) .panel-collapse .ant-btn-icon {
+  transform: rotate(180deg);
+}
+
+.revision-panel.is-collapsed .panel-collapse .ant-btn-icon {
+  transform: rotate(180deg);
+}
+
+.toc-content,
+.revision-content {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.toc-content[hidden],
+.revision-content[hidden] {
+  display: none;
 }
 
 .panel-heading,
@@ -881,7 +940,8 @@
 
 @media (max-width: 1180px) {
   .review-layout {
-    grid-template-columns: 205px minmax(0, 1fr) 290px;
+    --toc-width: 205px;
+    --revision-width: 290px;
   }
 
   .paper {
@@ -901,7 +961,8 @@
   }
 
   .review-layout {
-    grid-template-columns: 190px minmax(0, 1fr);
+    --toc-width: 190px;
+    grid-template-columns: var(--toc-width) minmax(0, 1fr);
   }
 
   .revision-panel {
@@ -909,6 +970,10 @@
     min-height: 560px;
     border-top: 1px solid var(--review-line);
     border-left: 0;
+  }
+
+  .revision-panel.is-collapsed {
+    min-height: 0;
   }
 
   .revision-list {
@@ -1032,6 +1097,10 @@
 
   .revision-panel {
     min-height: 600px;
+  }
+
+  .revision-panel.is-collapsed {
+    min-height: 0;
   }
 
   .revision-list {

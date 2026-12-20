@@ -10,6 +10,8 @@ import { setDocumentAnchor, useDocumentEditor } from '@/hooks/useDocumentEditor'
 
 export function DocumentReview() {
   const [activeAnchor, setActiveAnchor] = useState('notice')
+  const [tocCollapsed, setTocCollapsed] = useState(false)
+  const [revisionCollapsed, setRevisionCollapsed] = useState(false)
   const editorPaneRef = useRef<HTMLDivElement>(null)
   const revisionSearchRef = useRef<InputRef>(null)
   const [messageApi, contextHolder] = message.useMessage()
@@ -36,8 +38,15 @@ export function DocumentReview() {
         onSaveDraft={() => messageApi.success('草稿已保存')}
         onSubmitReview={() => messageApi.success('已提交至审核流程')}
       />
-      <main className="review-layout">
-        <TableOfContents activeAnchor={activeAnchor} onPinpoint={setActiveAnchor} />
+      <main
+        className={`review-layout${tocCollapsed ? ' toc-collapsed' : ''}${revisionCollapsed ? ' revision-collapsed' : ''}`}
+      >
+        <TableOfContents
+          activeAnchor={activeAnchor}
+          collapsed={tocCollapsed}
+          onPinpoint={setActiveAnchor}
+          onToggleCollapse={() => setTocCollapsed((collapsed) => !collapsed)}
+        />
         <DocumentEditor
           editor={editor}
           editorPaneRef={editorPaneRef}
@@ -48,6 +57,8 @@ export function DocumentReview() {
           onPinpoint={setActiveAnchor}
           revisions={revisions}
           searchRef={revisionSearchRef}
+          collapsed={revisionCollapsed}
+          onToggleCollapse={() => setRevisionCollapsed((collapsed) => !collapsed)}
         />
       </main>
     </div>

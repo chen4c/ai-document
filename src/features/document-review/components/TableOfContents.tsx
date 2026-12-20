@@ -23,10 +23,17 @@ sections.forEach((section) => {
 
 interface TableOfContentsProps {
   activeAnchor: string
+  collapsed: boolean
   onPinpoint: (anchor: string) => void
+  onToggleCollapse: () => void
 }
 
-export function TableOfContents({ activeAnchor, onPinpoint }: TableOfContentsProps) {
+export function TableOfContents({
+  activeAnchor,
+  collapsed,
+  onPinpoint,
+  onToggleCollapse,
+}: TableOfContentsProps) {
   const selectedSection = sections.find(
     (section) => activeAnchor === section.id || activeAnchor === `${section.id}-paragraph`,
   )
@@ -37,28 +44,41 @@ export function TableOfContents({ activeAnchor, onPinpoint }: TableOfContentsPro
   }
 
   return (
-    <aside className="toc-panel">
+    <aside className={`toc-panel${collapsed ? ' is-collapsed' : ''}`}>
       <div className="panel-heading">
         <div><span className="panel-eyebrow">DOCUMENT</span><h2>文档目录</h2></div>
-        <Button type="text" className="panel-more" aria-label="目录选项" icon={<Icon name="more" />} />
+        <div className="panel-heading-actions">
+          <Button
+            type="text"
+            className="panel-collapse"
+            aria-label={collapsed ? '展开文档目录' : '折叠文档目录'}
+            aria-expanded={!collapsed}
+            aria-controls="toc-content"
+            icon={<Icon name="chevron" />}
+            onClick={onToggleCollapse}
+          />
+          <Button type="text" className="panel-more" aria-label="目录选项" icon={<Icon name="more" />} />
+        </div>
       </div>
-      <div className="toc-document">
-        <span className="toc-file-icon"><Icon name="file" size={15} /></span>
-        <div><strong>规范税费服务管理</strong><small>共 4 个章节</small></div>
-      </div>
-      <nav className="toc-list" aria-label="文档目录">
-        <Tree
-          blockNode
-          defaultExpandAll
-          selectedKeys={selectedSection ? [selectedSection.id] : []}
-          treeData={treeData}
-          onSelect={handleSelect}
-        />
-      </nav>
-      <div className="toc-footer">
-        <div className="completion-label"><span>文档完整度</span><strong>86%</strong></div>
-        <div className="completion-track"><span /></div>
-        <span className="toc-footer-note"><Icon name="check" size={13} />结构清晰，内容待完善</span>
+      <div id="toc-content" className="toc-content" hidden={collapsed}>
+        <div className="toc-document">
+          <span className="toc-file-icon"><Icon name="file" size={15} /></span>
+          <div><strong>规范税费服务管理</strong><small>共 4 个章节</small></div>
+        </div>
+        <nav className="toc-list" aria-label="文档目录">
+          <Tree
+            blockNode
+            defaultExpandAll
+            selectedKeys={selectedSection ? [selectedSection.id] : []}
+            treeData={treeData}
+            onSelect={handleSelect}
+          />
+        </nav>
+        <div className="toc-footer">
+          <div className="completion-label"><span>文档完整度</span><strong>86%</strong></div>
+          <div className="completion-track"><span /></div>
+          <span className="toc-footer-note"><Icon name="check" size={13} />结构清晰，内容待完善</span>
+        </div>
       </div>
     </aside>
   )
