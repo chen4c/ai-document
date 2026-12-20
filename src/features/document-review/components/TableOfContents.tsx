@@ -1,6 +1,25 @@
-import { Button } from 'antd'
+import { Button, Tree, type TreeProps } from 'antd'
+import type { DataNode } from 'antd/es/tree'
 import { sections } from '../document-data'
 import { Icon } from './Icon'
+
+const treeData: DataNode[] = []
+const parentNodes: DataNode[] = []
+
+sections.forEach((section) => {
+  const node: DataNode = { title: section.title, key: section.id }
+  const parent = parentNodes[section.level - 1]
+
+  if (parent) {
+    parent.children ??= []
+    parent.children.push(node)
+  } else {
+    treeData.push(node)
+  }
+
+  parentNodes[section.level] = node
+  parentNodes.length = section.level + 1
+})
 
 interface TableOfContentsProps {
   activeAnchor: string
@@ -8,6 +27,15 @@ interface TableOfContentsProps {
 }
 
 export function TableOfContents({ activeAnchor, onPinpoint }: TableOfContentsProps) {
+  const selectedSection = sections.find(
+    (section) => activeAnchor === section.id || activeAnchor === `${section.id}-paragraph`,
+  )
+
+  const handleSelect: TreeProps['onSelect'] = (keys) => {
+    const selectedKey = keys[0]
+    if (typeof selectedKey === 'string') onPinpoint(selectedKey)
+  }
+
   return (
     <aside className="toc-panel">
       <div className="panel-heading">
@@ -19,18 +47,13 @@ export function TableOfContents({ activeAnchor, onPinpoint }: TableOfContentsPro
         <div><strong>规范税费服务管理</strong><small>共 4 个章节</small></div>
       </div>
       <nav className="toc-list" aria-label="文档目录">
-        {sections.map((section, index) => (
-          <button
-            key={section.id}
-            type="button"
-            className={`toc-item${activeAnchor === section.id || activeAnchor === `${section.id}-paragraph` ? ' active' : ''}${section.level ? ' nested' : ''}`}
-            style={{ '--toc-index': index } as React.CSSProperties}
-            onClick={() => onPinpoint(section.id)}
-          >
-            {section.level ? <span className="toc-branch" /> : <span className="toc-dot" />}
-            <span>{section.title}</span>
-          </button>
-        ))}
+        <Tree
+          blockNode
+          defaultExpandAll
+          selectedKeys={selectedSection ? [selectedSection.id] : []}
+          treeData={treeData}
+          onSelect={handleSelect}
+        />
       </nav>
       <div className="toc-footer">
         <div className="completion-label"><span>文档完整度</span><strong>86%</strong></div>

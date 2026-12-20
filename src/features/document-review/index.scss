@@ -296,64 +296,10 @@
 }
 
 .toc-list {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
   padding: 0 9px;
-}
-
-.toc-item {
-  width: 100%;
-  min-height: 35px;
-  padding: 7px 8px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  border: 0;
-  border-radius: 5px;
-  color: #748195;
-  background: transparent;
-  text-align: left;
-  font-size: 10px;
-  cursor: pointer;
-  transition: background .15s, color .15s;
-
-  &:hover {
-    color: #2879d0;
-    background: #f5f9fe;
-  }
-
-  &.active {
-    color: #216ebd;
-    background: #edf5fd;
-    font-weight: 600;
-  }
-
-  &.nested {
-    padding-left: 26px;
-    color: #8a96a5;
-    font-size: 9px;
-  }
-}
-
-.toc-dot {
-  width: 6px;
-  height: 6px;
-  flex: 0 0 auto;
-  border: 1.5px solid #b5c0cd;
-  border-radius: 50%;
-}
-
-.toc-item.active .toc-dot {
-  border-color: #2879d0;
-  background: #2879d0;
-  box-shadow: 0 0 0 3px #2879d01a;
-}
-
-.toc-branch {
-  width: 7px;
-  height: 7px;
-  flex: 0 0 auto;
-  border-left: 1px solid #c8d0d9;
-  border-bottom: 1px solid #c8d0d9;
-  transform: translateY(-2px);
 }
 
 .toc-footer {
