@@ -17,13 +17,6 @@
     box-sizing: border-box;
   }
 
-  button {
-    font: inherit;
-  }
-
-  .ant-btn {
-    box-shadow: none;
-  }
 }
 
 .app-header {
@@ -195,7 +188,6 @@
   .ant-btn {
     height: 34px;
     padding-inline: 12px;
-    font-size: 11px;
   }
 
   .quiet-button {
@@ -965,7 +957,6 @@
     .ant-btn {
       flex: 1;
       padding-inline: 7px;
-      font-size: 10px;
     }
   }
 

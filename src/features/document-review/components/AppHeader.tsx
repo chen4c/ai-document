@@ -43,9 +43,9 @@ export function AppHeader({ onSaveDraft, onSubmitReview }: AppHeaderProps) {
           </div>
         </div>
         <div className="document-actions">
-          <Button className="quiet-button" icon={<Icon name="share" />}>分享</Button>
-          <Button className="quiet-button" onClick={onSaveDraft}>保存草稿</Button>
-          <Button type="primary" className="submit-button" icon={<Icon name="arrow" size={15} />} onClick={onSubmitReview}>提交审核</Button>
+          <Button icon={<Icon name="share" />}>分享</Button>
+          <Button onClick={onSaveDraft}>保存草稿</Button>
+          <Button type="primary" onClick={onSubmitReview}>提交审核</Button>
         </div>
       </section>
     </>
