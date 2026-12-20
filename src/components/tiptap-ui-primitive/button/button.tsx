@@ -8,7 +8,7 @@ import {
 } from "@/components/tiptap-ui-primitive/tooltip"
 
 // --- Icons ---
-import { CheckIcon } from "@/components/tiptap-icons/check-icon"
+import { CheckIcon } from "@/components/tiptap-icons/CheckIcon"
 
 // --- Lib ---
 import { cn, parseShortcutKeys } from "@/lib/tiptap-utils"

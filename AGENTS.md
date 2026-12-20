@@ -25,7 +25,7 @@ npm run preview
 ## High-level architecture
 
 - `src/main.tsx` creates the React root and mounts `src/App.tsx` under `StrictMode`.
-- `src/App.tsx` renders the document review experience from `src/features/DocumentReview/`.
+- `src/App.tsx` renders the document review experience from `src/features/document-review/`.
 - `DocumentReview` owns the active Tiptap instance, document content, toolbar, table of contents, and revision pinpointing. The older `SimpleEditor` remains available as a template under `src/components/tiptap-templates/simple/`.
 - Tiptap content and configuration are organized under `src/`:
   - `tiptap-templates/simple/` composes the editor page and loads initial content from `data/content.json`.
@@ -39,10 +39,10 @@ The configured `@` alias resolves to `src/`. It is defined in `vite.config.ts` a
 
 ## Tiptap patterns
 
-- Configure the main `useEditor` instance in `SimpleEditor`; register custom nodes there before the corresponding controls can operate.
+- Configure the active `useEditor` instance in `src/features/document-review/useDocumentEditor.ts`; register custom nodes there before the corresponding controls can operate. `SimpleEditor` remains a separate template example.
 - Keep Tiptap behavior in hooks when a control needs reusable state or commands. The common pattern is a feature directory with:
-  - `use-*.ts` for editor capability and command logic,
-  - `*-*.tsx` for the React control,
+  - camelCase `use*.ts` files for editor capability and command logic,
+  - PascalCase `*.tsx` files for React components,
   - `index.tsx` for barrel exports.
 - Controls should resolve the active editor through `useTiptapEditor(providedEditor)`. It supports an explicitly provided editor and the current `EditorContext`, and can follow the active page editor stored in Tiptap storage.
 - Guard UI availability against the installed extension set with `isExtensionAvailable` or schema/selection helpers from `@/lib/tiptap-utils`.
@@ -53,11 +53,14 @@ The configured `@` alias resolves to `src/`. It is defined in `vite.config.ts` a
 
 ## Feature organization and naming
 
-- Place new feature code under `src/features/<FeatureName>/`, with the feature name as the folder name.
-- Use CamelCase for React component names and exported component symbols, for example `SimpleEditor` or `FeatureToolbar`.
-- Use matching CamelCase filenames for new React components, for example `FeatureToolbar.tsx`.
+- Place new feature code under `src/features/<feature-name>/`, using kebab-case for the directory name.
+- Keep all directory names in kebab-case.
+- Export the feature entry point from `index.tsx`; place feature-specific components in a sibling `components/` directory.
+- Use PascalCase for React component filenames and component symbols, for example `FeatureToolbar.tsx`.
+- Use camelCase for custom hook filenames and symbols, retaining the `use` prefix, for example `useDocumentEditor.ts`.
+- Use kebab-case for utility, service, and type-definition filenames, for example `document-data.ts`.
 - Colocate feature-specific hooks, utilities, styles, and tests with their feature unless they are genuinely shared.
-- Keep shared reusable Tiptap UI under `src/components/tiptap-ui/` and shared primitives under `src/components/tiptap-ui-primitive/`; add only feature-specific UI to `src/features/<FeatureName>/`.
+- Keep shared reusable Tiptap UI under `src/components/tiptap-ui/` and shared primitives under `src/components/tiptap-ui-primitive/`; add only feature-specific UI to `src/features/<feature-name>/`.
 
 ## Styling and responsive behavior
 

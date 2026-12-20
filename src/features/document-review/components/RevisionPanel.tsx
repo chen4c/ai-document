@@ -1,0 +1,137 @@
+import { useState, type RefObject } from 'react'
+import { Avatar, Button, Input, Tag, type InputRef } from 'antd'
+import type { Revision } from '../document-data'
+import { Icon } from './Icon'
+
+interface RevisionPanelProps {
+  activeAnchor: string
+  onPinpoint: (anchor: string) => void
+  revisions: Revision[]
+  searchRef: RefObject<InputRef | null>
+}
+
+function RevisionCard({
+  revision,
+  active,
+  onPinpoint,
+}: {
+  revision: Revision
+  active: boolean
+  onPinpoint: (anchor: string) => void
+}) {
+  const tagClass =
+    revision.type === '新增内容'
+      ? 'new'
+      : revision.type === '意见建议'
+        ? 'suggestion'
+        : 'edit'
+
+  return (
+    <article
+      className={`revision-card${active ? ' selected' : ''}`}
+      onClick={() => onPinpoint(revision.anchor)}
+    >
+      <div className="revision-card-top">
+        <Avatar size={30} style={{ backgroundColor: revision.color, color: '#475569' }}>
+          {revision.initials}
+        </Avatar>
+        <div className="revision-author">
+          <strong>{revision.name}</strong>
+          <span>{revision.role}</span>
+        </div>
+        <span className="revision-time">
+          {revision.time.replace('今天 ', '')}
+        </span>
+      </div>
+      <Tag className={`revision-tag tag-${tagClass}`}>{revision.type}</Tag>
+      <h3>{revision.title}</h3>
+      <p>{revision.detail}</p>
+      <button
+        className="pinpoint-link"
+        type="button"
+        onClick={(event) => {
+          event.stopPropagation()
+          onPinpoint(revision.anchor)
+        }}
+      >
+        <Icon name="comment" size={13} />定位到正文 <Icon name="arrow" size={12} />
+      </button>
+    </article>
+  )
+}
+
+export function RevisionPanel({
+  activeAnchor,
+  onPinpoint,
+  revisions,
+  searchRef,
+}: RevisionPanelProps) {
+  const [searchText, setSearchText] = useState('')
+  const visibleRevisions = revisions.filter((revision) =>
+    `${revision.title} ${revision.detail} ${revision.name}`.includes(searchText.trim()),
+  )
+  const todayRevisions = visibleRevisions.filter((revision) => revision.time.startsWith('今天'))
+  const yesterdayRevisions = visibleRevisions.filter((revision) => revision.time.startsWith('昨天'))
+
+  return (
+    <aside className="revision-panel">
+      <div className="revision-heading">
+        <div>
+          <span className="panel-eyebrow">REVIEW ACTIVITY</span>
+          <h2>修订记录 <span className="revision-count">{revisions.length}</span></h2>
+        </div>
+        <Button type="text" className="panel-more" aria-label="修订选项" icon={<Icon name="more" />} />
+      </div>
+      <div className="revision-summary">
+        <div className="summary-avatars">
+          <Avatar size={25} className="avatar-blue">王</Avatar>
+          <Avatar size={25} className="avatar-purple">李</Avatar>
+          <Avatar size={25} className="avatar-peach">陈</Avatar>
+          <span>+2</span>
+        </div>
+        <span><strong>5 位</strong>协作者参与审阅</span>
+      </div>
+      <Input
+        ref={searchRef}
+        className="revision-search"
+        prefix={<Icon name="search" size={15} />}
+        placeholder="搜索修订记录"
+        value={searchText}
+        onChange={(event) => setSearchText(event.target.value)}
+        allowClear
+      />
+      <div className="revision-list">
+        <div className="timeline-label"><span>今天</span><span className="timeline-line" /></div>
+        {todayRevisions.map((revision) => (
+          <RevisionCard
+            key={revision.id}
+            revision={revision}
+            active={activeAnchor === revision.anchor}
+            onPinpoint={onPinpoint}
+          />
+        ))}
+        {yesterdayRevisions.length > 0 && (
+          <>
+            <div className="timeline-label yesterday-label">
+              <span>昨天</span><span className="timeline-line" />
+            </div>
+            {yesterdayRevisions.map((revision) => (
+              <RevisionCard
+                key={revision.id}
+                revision={revision}
+                active={activeAnchor === revision.anchor}
+                onPinpoint={onPinpoint}
+              />
+            ))}
+          </>
+        )}
+        {visibleRevisions.length === 0 && (
+          <div className="empty-revisions">没有找到相关修订记录</div>
+        )}
+      </div>
+      <Button type="default" className="all-revisions-button" onClick={() => setSearchText('')}>
+        查看全部修订记录 <Icon name="arrow" size={14} />
+      </Button>
+    </aside>
+  )
+}
