@@ -53,6 +53,7 @@ export function DocumentEditor({ editor, editorPaneRef, onSearchRevisions }: Doc
         superscript: currentEditor.isActive('superscript'),
         subscript: currentEditor.isActive('subscript'),
         link: currentEditor.isActive('link'),
+        characterCount: currentEditor.getText().replace(/\s/g, '').length,
       }
     },
   })
@@ -205,7 +206,7 @@ export function DocumentEditor({ editor, editorPaneRef, onSearchRevisions }: Doc
         </div>
       </div>
       <footer className="editor-footer">
-        <span>共 1,286 字</span><span className="footer-dot" /><span>第 1 / 3 页</span>
+        <span>共 {formatting?.characterCount ?? 0} 字</span><span className="footer-dot" /><span>第 1 / 3 页</span>
         <span className="footer-spacer" /><span className="keyboard-hint">提示：点击右侧修订记录可快速定位 <kbd>⌘</kbd><kbd>F</kbd></span>
       </footer>
     </section>
