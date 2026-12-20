@@ -96,7 +96,6 @@ export function RevisionPanel({
               onClick={onToggleCollapse}
             />
           </Tooltip>
-          <Button type="text" className="panel-more" aria-label="修订选项" icon={<Icon name="more" />} />
         </div>
       </div>
       <div id="revision-content" className="revision-content" hidden={collapsed}>

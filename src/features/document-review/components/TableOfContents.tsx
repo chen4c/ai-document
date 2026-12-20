@@ -59,7 +59,6 @@ export function TableOfContents({
               onClick={onToggleCollapse}
             />
           </Tooltip>
-          <Button type="text" className="panel-more" aria-label="目录选项" icon={<Icon name="more" />} />
         </div>
       </div>
       <div id="toc-content" className="toc-content" hidden={collapsed}>
