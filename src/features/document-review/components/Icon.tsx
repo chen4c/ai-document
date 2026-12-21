@@ -24,6 +24,7 @@ export type IconName =
   | 'redo'
   | 'search'
   | 'share'
+  | 'sparkles'
   | 'strike'
   | 'subscript'
   | 'superscript'
@@ -57,6 +58,7 @@ export function Icon({ name, size = 16 }: { name: IconName; size?: number }) {
     redo: 'M3 7v6h6m12 4v-6h-6m6 0a9 9 0 0 0-15-3L3 13m18-2-3 5a9 9 0 0 1-15 0',
     search: 'm20 20-4.5-4.5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z',
     share: 'M12 16V4m-5 5 5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5',
+    sparkles: 'm12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Zm7 11 1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1L19 14Z',
     strike: 'M4 12h16M6 6c1-3 11-3 12 0M6 18c1 3 11 3 12 0',
     subscript: 'M4 5l8 10m0-10L4 15m11 5h5m-4-3h4l-3 3',
     superscript: 'M4 5l8 10m0-10L4 15m11-6 3-3 3 3m-3-3v5',

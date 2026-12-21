@@ -4,9 +4,16 @@ import { Icon } from './Icon'
 interface AppHeaderProps {
   onSaveDraft: () => void
   onSubmitReview: () => void
+  onRunValidation: () => void
+  validationIssueCount: number
 }
 
-export function AppHeader({ onSaveDraft, onSubmitReview }: AppHeaderProps) {
+export function AppHeader({
+  onSaveDraft,
+  onSubmitReview,
+  onRunValidation,
+  validationIssueCount,
+}: AppHeaderProps) {
   return (
     <>
       <header className="app-header">
@@ -44,6 +51,16 @@ export function AppHeader({ onSaveDraft, onSubmitReview }: AppHeaderProps) {
         </div>
         <div className="document-actions">
           <Button icon={<Icon name="share" />}>分享</Button>
+          <Button
+            className="validation-entry-button"
+            icon={<Icon name="sparkles" />}
+            onClick={onRunValidation}
+          >
+            <span className="validation-entry-label">校验与 AI 修订</span>
+            {validationIssueCount > 0 && (
+              <span className="validation-entry-count">{validationIssueCount}</span>
+            )}
+          </Button>
           <Button onClick={onSaveDraft}>保存草稿</Button>
           <Button type="primary" onClick={onSubmitReview}>提交审核</Button>
         </div>

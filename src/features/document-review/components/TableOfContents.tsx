@@ -1,27 +1,37 @@
+import type { Editor } from '@tiptap/core'
 import { Button, Tooltip, Tree, type TreeProps } from 'antd'
 import type { DataNode } from 'antd/es/tree'
+import { useEditorState } from '@tiptap/react'
 import { sections } from '../mock/document-data'
 import { Icon } from './Icon'
 
-const treeData: DataNode[] = []
-const parentNodes: DataNode[] = []
+function getTreeData(sectionTitles: Map<string, string>): DataNode[] {
+  const treeData: DataNode[] = []
+  const parentNodes: DataNode[] = []
 
-sections.forEach((section) => {
-  const node: DataNode = { title: section.title, key: section.id }
-  const parent = parentNodes[section.level - 1]
+  sections.forEach((section) => {
+    const node: DataNode = {
+      title: sectionTitles.get(section.id) ?? section.title,
+      key: section.id,
+    }
+    const parent = parentNodes[section.level - 1]
 
-  if (parent) {
-    parent.children ??= []
-    parent.children.push(node)
-  } else {
-    treeData.push(node)
-  }
+    if (parent) {
+      parent.children ??= []
+      parent.children.push(node)
+    } else {
+      treeData.push(node)
+    }
 
-  parentNodes[section.level] = node
-  parentNodes.length = section.level + 1
-})
+    parentNodes[section.level] = node
+    parentNodes.length = section.level + 1
+  })
+
+  return treeData
+}
 
 interface TableOfContentsProps {
+  editor: Editor | null
   activeAnchor: string
   collapsed: boolean
   onPinpoint: (anchor: string) => void
@@ -29,11 +39,23 @@ interface TableOfContentsProps {
 }
 
 export function TableOfContents({
+  editor,
   activeAnchor,
   collapsed,
   onPinpoint,
   onToggleCollapse,
 }: TableOfContentsProps) {
+  const document = useEditorState({
+    editor,
+    selector: ({ editor: currentEditor }) => currentEditor?.state.doc ?? null,
+  })
+  const sectionTitles = new Map<string, string>()
+  document?.descendants((node) => {
+    if (node.type.name === 'heading' && typeof node.attrs.anchorId === 'string') {
+      sectionTitles.set(node.attrs.anchorId, node.textContent)
+    }
+  })
+  const treeData = getTreeData(sectionTitles)
   const selectedSection = sections.find(
     (section) => activeAnchor === section.id || activeAnchor === `${section.id}-paragraph`,
   )

@@ -16,3 +16,24 @@ export interface Revision {
   title: string
   detail: string
 }
+
+export type ValidationCategory = '目录结构' | '排版格式' | '业务内容'
+export type ValidationSeverity = '高' | '中' | '低'
+export type ValidationStatus = 'pending' | 'accepted' | 'rejected'
+export type TextAlignment = 'left' | 'center' | 'right' | 'justify'
+
+export interface ValidationIssue {
+  id: string
+  anchor: string
+  category: ValidationCategory
+  severity: ValidationSeverity
+  title: string
+  detail: string
+  suggestion: string
+  originalText: string
+  suggestedText: string
+  action:
+    | { type: 'replace-text'; originalText: string; suggestedText: string }
+    | { type: 'set-alignment'; alignment: TextAlignment }
+  status: ValidationStatus
+}
